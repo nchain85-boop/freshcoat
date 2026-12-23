@@ -1,0 +1,24 @@
+import { defineConfig } from 'vite';
+export const HOME = 'https://nchain85-boop.github.io/freshcoat/';
+const NAV = [['cakes', 'cakes.html', 'Our cakes'], ['studio', 'studio.html', 'Cake studio'], ['flavours', 'flavours.html', 'Flavours'], ['how', 'how-it-works.html', 'How it works']];
+const BASKET = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10h16l-1.6 9.2a1 1 0 0 1-1 .8H6.6a1 1 0 0 1-1-.8zM8 10l3-6M16 10l-3-6"/></svg>';
+const LOGO = (id) => `<svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><path d="M21.5 14c0-3.700 2.600-5.300 5.500-6.5 3.200-1.300 4.600-3.100 4.300-6.300 3.900 1.5 5.100 3.700 4.900 5.900 3.700.8 6.300 3.200 6.300 6.900z"/><path d="M6 23a6 6 0 0 1 6-6h40a6 6 0 0 1 6 6v10.500a4.200 4.200 0 0 1-8.400 0v-.8a2.800 2.800 0 0 0-5.600 0v11.300a4.600 4.600 0 0 1-9.200 0V32.700a2.900 2.900 0 0 0-5.800 0v3.100a4.200 4.200 0 0 1-8.400 0v-3.100a2.700 2.700 0 0 0-5.400 0v7.100a4.600 4.600 0 0 1-9.200 0z"/><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path fill="#fff" d="M0 0h64v64H0z"/><path fill="#000" stroke="#000" stroke-width="6.400" d="M6 23a6 6 0 0 1 6-6h40a6 6 0 0 1 6 6v10.500a4.200 4.200 0 0 1-8.400 0v-.8a2.800 2.800 0 0 0-5.600 0v11.300a4.600 4.600 0 0 1-9.200 0V32.700a2.900 2.900 0 0 0-5.800 0v3.100a4.200 4.200 0 0 1-8.400 0v-3.100a2.700 2.700 0 0 0-5.400 0v7.100a4.600 4.600 0 0 1-9.200 0z"/></mask><path mask="url(#${id})" d="M6 24h52v33a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5z"/></svg>`;
+const top = (on) => `<a class="skip" href="#main">Skip to the content</a>
+<p class="concept">Fresh Coat is an invented bakery, made as a concept by Tidewright. Nothing here is really for sale.</p>
+<header class="top"><a class="mark" href="index.html"${on === 'home' ? ' aria-current="page"' : ''}>${LOGO('fc')}Fresh Coat</a>
+<nav aria-label="Main">${NAV.map(([k, h, n]) => `<a href="${h}"${k === on ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
+<a class="bag" href="basket.html"${on === 'basket' ? ' aria-current="page"' : ''}>${BASKET}<span>Basket</span> <b data-count hidden></b></a></header>`;
+const foot = `<footer class="foot"><div><p class="mark">${LOGO('ff')}Fresh Coat</p><p>You decorate it. We bake it.</p></div>
+<div><h2>Find us</h2><p>14 Emulsion Row, Bristol<br>0117 496 0142</p><p>Tuesday to Thursday, 9am to 5pm<br>Friday, 9am to 6pm<br>Saturday, 9am to 4pm<br>Closed Sunday and Monday</p></div>
+<div><h2>Look around</h2><ul>${NAV.map(([, h, n]) => `<li><a href="${h}">${n}</a></li>`).join('')}<li><a href="baker.html">The baker’s page</a></li></ul></div>
+<p class="small">A concept by <a href="https://nchain85-boop.github.io/">Tidewright</a>. The bakery, its address, prices and orders are all invented. Every cake picture is a 3D render. Your designs and test orders stay on this device.</p></footer>`;
+/** Fills in the parts every page shares, so each page's own file holds only what is different. */
+const shell = { name: 'shell', transformIndexHtml: { order: 'pre', handler(html, ctx) {
+  const page = ctx.path.replace(/^\//, '').replace('index.html', '');
+  return html.replace(/<!--meta (.+?)\|(?=\S)(.+?)\|(\w+)-->/, (_, t, d, i) => `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${t}</title><meta name="description" content="${d}"><meta property="og:type" content="website"><meta property="og:site_name" content="Fresh Coat"><meta property="og:title" content="${t}"><meta property="og:description" content="${d}"><meta property="og:url" content="${HOME}${page}"><meta property="og:image" content="${HOME}share/${i}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${HOME}${page}"><meta name="theme-color" content="#1f3b34"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><link rel="preload" as="font" type="font/woff2" crossorigin href="/src/fonts/familjen-grotesk-latin-wght-normal.woff2">`)
+    .replace(/<!--top (\w*)-->/, (_, k) => top(k)).replace('<!--foot-->', foot);
+} } };
+/** Only while developing: the test-data switch. The built site never includes it. */
+const testData = { name: 'test-data', apply: 'serve', transformIndexHtml: (_, ctx) => /(studio|basket|baker|order)\.html/.test(ctx.path) ? [{ tag: 'script', attrs: { type: 'module', src: '/src/dev/worst.js' }, injectTo: 'head-prepend' }] : [] };
+const pages = ['index', 'cakes', 'studio', 'flavours', 'how-it-works', 'basket', 'order', 'baker', '404'];
+export default defineConfig({ base: './', plugins: [shell, testData], build: { rollupOptions: { input: Object.fromEntries(pages.map((p) => [p, p + '.html'])) }, chunkSizeWarningLimit: 900 } });

@@ -1,0 +1,21 @@
+{
+  "name": "fresh-coat",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5210 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 5211 --strictPort"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/noto-sans-sc": "^5.3.2",
+    "hersheytext": "^2.0.0",
+    "mp4-muxer": "^5.2.2",
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.5"
+  }
+}

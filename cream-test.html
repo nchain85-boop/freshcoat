@@ -1,0 +1,20 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cream test</title>
+<style>body{margin:0;background:#1f3b34;height:100vh;overflow:hidden}#w{position:fixed;inset:0}canvas{width:100%;height:100%;display:block;touch-action:none}</style><div id="w"><canvas></canvas></div>
+<script type="module">
+import { Stage, ground, canDraw } from '/src/cake/stage.js'; import { Cake, Q } from '/src/cake/cake.js';
+const q = new URLSearchParams(location.search), st = new Stage(document.querySelector('canvas')), cake = new Cake(st); window.st = st; window.cake = cake;
+const g = ground(5.4); g.position.y = -0.51; st.scene.add(g);
+const path = (f, n, w) => Array.from({ length: n + 1 }, (_, i) => { const [p, th] = f(i / n); return [p * Q, th * Q, w]; }).flat();
+const T = Math.PI * 2, L = (n, c, a, seed) => ({ k: 'line', n, c, t: 0, a, seed });
+const S = {
+  a: () => [{ k: 'border', b: 'shells', c: 0, t: 0, at: 'foot', w: 34 }, { k: 'border', b: 'stars', c: 3, t: 0, at: 'rim', w: 36 },
+    L('star', 1, path((u) => [1.42 + 0.16 * Math.sin(u * 14), -0.9 + u * 1.8], 80, 24), 3), L('round', 5, path((u) => [1.75, -0.8 + u * 1.6], 60, 16), 4)],
+  b: () => [...['round', 'star', 'petal', 'leaf', 'ruffle'].flatMap((n, i) => [L(n, [0, 3, 1, 4, 5][i], path((u) => [1.14 + i * 0.17, -0.85 + u * 1.7 + 0.0], 60, 20), i), L(n, [0, 3, 1, 4, 5][i], [0.55 * Q, (-1.0 + i * 0.5) * Q, 36], i + 9)])],
+  c: () => [{ k: 'border', b: 'ruffle', c: 3, t: 0, at: 'foot', w: 34 }, { k: 'border', b: 'rope', c: 1, t: 0, at: 'rim', w: 30 }, { k: 'text', text: 'Happy Birthday Nan', c: 7, t: 0, at: 'top', w: 10 }, { k: 'border', b: 'shells', c: 0, t: 0, at: 'swag', w: 26 }],
+  heavy: () => [...S.a(), ...S.c().slice(1), ...S.d(), ...Array.from({ length: 60 }, (_, k) => L(['star', 'round', 'leaf', 'ruffle', 'petal'][k % 5], k % 12, path((u) => [1.15 + (k % 6) * 0.13 + 0.05 * Math.sin(u * 20), k * 0.6 + u * 1.2], 50, 22), k))],
+  d: () => [{ k: 'border', b: 'stars', c: 0, t: 0, at: 'rim', w: 40 }, ...['strawberry', 'raspberry', 'blueberry', 'cherry', 'daisy', 'viola', 'candle'].map((o, i) => ({ k: 'rest', o, t: 0, p: 0.5 * Q, th: (i / 7 * T) * Q, spin: i * 70 })), { k: 'rest', o: 'sprinkles', t: 0, p: 10, th: 0, spin: 4 }],
+};
+cake.set({ size: +(q.get('size') ?? 8), tiers: +(q.get('tiers') ?? 1), coat: +(q.get('coat') ?? 0), flavour: 'vanilla', items: S[q.get('s') ?? 'a']() });
+if (q.get('lit')) { cake.lit = true; st.dark = st.darkGoal = 1; } st.tick.push((dt, t) => cake.burn(dt, t));
+st.look({ y: +(q.get('y') ?? 1.9), pol: +(q.get('pol') ?? 60), dist: +(q.get('dist') ?? 27), az: +(q.get('az') ?? 0), zoom: +(q.get('zoom') ?? 1) }, true);
+</script></html>

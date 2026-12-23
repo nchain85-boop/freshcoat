@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<!--meta Fresh Coat | Custom cakes you decorate yourself, Bristol|Pipe the cream yourself in 3D, then send the bakery an order that is ready to make. A concept bakery in Bristol.|home-->
+<link rel="stylesheet" href="/src/style.css">
+<link rel="preload" as="image" href="home/hero-m.webp" media="(max-width: 34em)" fetchpriority="high"><link rel="preload" as="image" href="home/hero.webp" media="(min-width: 34.01em)" fetchpriority="high">
+<script type="module" src="/src/pages/home.js"></script>
+</head>
+<body class="home-page">
+<!--top home-->
+<main id="main">
+<section class="hero first dark"><h1>Wet cream.<br>Please<br>touch.</h1>
+<picture><source media="(max-width: 34em)" srcset="home/hero-m.webp" width="858" height="946"><img src="home/hero.webp" width="2160" height="1350" alt="A two-tier cake half covered in white cream, with slim brass scaffolding round the bare side" fetchpriority="high"></picture>
+<div class="say"><p class="lead">A custom cake bakery in Bristol. You decorate it. We bake it.</p><p class="today-line"><span id="open">Open Tuesday to Saturday</span><br>Next free day: <span id="free">two days from now</span></p><div class="row"><a class="btn" href="studio.html">Decorate a cake</a><a class="btn line" href="cakes.html">See our cakes</a></div></div></section>
+<section class="shade" id="shade"><div class="in"><div><h2>Then a first coat</h2><p>Twelve colours, all of them cream. Press one to repaint the cake.</p></div><div class="pic" id="pic"><img class="on" src="home/coat-4.webp" width="1265" height="1035" alt="A cake coated in Strawberry Milk cream" loading="lazy"></div><div><p class="now" id="now" aria-live="polite"><b>04</b><span>Strawberry<br>Milk</span></p><a class="btn" id="with" href="studio.html?coat=3">Start with this colour</a></div></div><div class="strip" id="strip" role="group" aria-label="Cream colours"></div></section>
+<section class="show"><div class="head"><h2>Then somebody shows off</h2><a class="link" href="cakes.html">See all eight cakes</a></div><ul class="trio" id="trio"></ul></section>
+<section class="under"><img src="flavours/vanilla.webp" width="1375" height="1100" alt="A vanilla cake cut open to show sponge, strawberry jam and cream" loading="lazy"><div><h2>What goes under the paint</h2><ul class="rules" id="tins"></ul><a class="link" href="flavours.html">Cut them open and check the allergens</a></div></section>
+<section class="turn dark" id="turn"><div><h2>Your turn</h2><p id="how">That cake is wet. Drag a finger or your mouse across it to pipe.</p><div class="dots" id="dots" role="group" aria-label="Colour to pipe with"></div><div class="row"><a class="btn" href="studio.html?from=home" id="carry">Carry on in the studio</a><button class="btn line" id="wipe" type="button" hidden>Scrape it off</button></div></div><div class="stage" id="stage"><img class="still" src="home/turn.webp" width="1100" height="990" alt="A plain white cake on a green stand" loading="lazy"><canvas aria-label="A 3D cake you can pipe cream on" role="img"></canvas></div></section>
+<section class="ways"><h2>How ordering works</h2><ul class="facts"><li><h3>Give us two days, or five for two tiers</h3><p>We bake six custom cakes a day. The calendar shows only the days that still have room.</p></li><li><h3>Collect it, or we’ll bring it round</h3><p>Collection is free. Delivery to BS1 to BS8 is £8.</p></li><li><h3>Your design is the order</h3><p>The baker sees your cake from every side, with its size, colours, message and allergies. No long chat needed.</p></li></ul></section>
+</main>
+<!--foot-->
+</body>
+</html>

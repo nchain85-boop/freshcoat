@@ -1,0 +1,5 @@
+// Screenshots of every page at a width, all at once: node scripts/pages.mjs 390 [names...]
+import { open, U, sleep } from './lib.mjs';
+const w = +process.argv[2], only = process.argv.slice(3), P = { home: '', cakes: 'cakes.html', studio: 'studio.html', flavours: 'flavours.html', how: 'how-it-works.html', basket: 'basket.html', baker: 'baker.html', lost: '404.html' }, b = await open();
+await Promise.all(Object.entries(P).filter(([k]) => !only.length || only.includes(k)).map(async ([k, u]) => { const h = w < 600 ? 844 : w < 900 ? 1024 : w > 1400 ? 900 : 800, p = await (await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: w < 600 ? 2 : 1, isMobile: w < 600, hasTouch: w < 900 })).newPage(); p.on('pageerror', (e) => console.log(k, 'ERROR', e.stack.slice(0, 400))); p.on('console', (m) => m.type() === 'error' && console.log(k, m.text().slice(0, 300))); await p.goto(U + u); await sleep(2200); const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (over > 0) console.log(k, w, 'SIDEWAYS', over); await p.screenshot({ path: `shots/${k}-${w}.png` }); }));
+await b.close();
